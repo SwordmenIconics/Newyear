@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#070a14">
+  <meta name="description" content="A little corner of the internet for Piyush — Happy New Year 2027.">
+  <meta property="og:title" content="Happy New Year 2027, Piyush!">
+  <meta property="og:description" content="For the memories behind us and everything still ahead. Open when the year turns.">
+  <meta property="og:type" content="website">
+  <title>Happy New Year 2027, Piyush ✦</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080c18'/%3E%3Cpath d='M32 10c2.4 13.5 8.5 19.6 22 22-13.5 2.4-19.6 8.5-22 22-2.4-13.5-8.5-19.6-22-22 13.5-2.4 19.6-8.5 22-22z' fill='%23ecc777'/%3E%3C/svg%3E">
+
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Ambient atmosphere layers (fixed behind every slide) -->
+  <div class="atmosphere" aria-hidden="true">
+    <div class="glow glow-top"></div>
+    <div class="glow glow-horizon"></div>
+    <div class="glow glow-ember"></div>
+  </div>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Fixed full-screen slide stage -->
+  <main class="slides-viewport" id="slides-stage" aria-label="New Year 2027 slides">
+
+    <!-- ================= SLIDE 0 : HERO & COUNTDOWN ================= -->
+    <section class="slide hero is-active" id="slide-0" aria-labelledby="hero-title" aria-hidden="false" tabindex="-1">
+      <div class="astro-wrap" aria-hidden="true">
+        <svg class="astrolabe" viewBox="0 0 1000 1000">
+          <defs>
+            <radialGradient id="astroGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#e8bd68" stop-opacity="0.09"/>
+              <stop offset="65%" stop-color="#e8bd68" stop-opacity="0.025"/>
+              <stop offset="100%" stop-color="#e8bd68" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="ringStroke" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f6dc9e" stop-opacity="0.45"/>
+              <stop offset="50%" stop-color="#c99643" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#f6dc9e" stop-opacity="0.35"/>
+            </linearGradient>
+          </defs>
+          <circle cx="500" cy="500" r="500" fill="url(#astroGlow)"/>
+          <circle cx="500" cy="500" r="468" fill="none" stroke="url(#ringStroke)" stroke-width="1"/>
+          <circle cx="500" cy="500" r="438" fill="none" stroke="#e8c47c" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="2 8" class="ring-spin-slow"/>
+          <g id="clock-ticks"></g>
+          <circle cx="500" cy="500" r="340" fill="none" stroke="#e8c47c" stroke-opacity="0.08" stroke-width="1"/>
+          <!-- Live astronomical hands: strike XII at midnight -->
+          <g id="hand-hour" class="clock-hand">
+            <line x1="500" y1="500" x2="500" y2="300" stroke="#e8c47c" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g id="hand-minute" class="clock-hand">
+            <line x1="500" y1="500" x2="500" y2="195" stroke="#f2d48f" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <g id="hand-second" class="clock-hand">
+            <line x1="500" y1="535" x2="500" y2="145" stroke="#fbe4ad" stroke-opacity="0.65" stroke-width="1"/>
+            <circle cx="500" cy="152" r="3.5" fill="#fbe4ad" opacity="0.85"/>
+          </g>
+          <circle cx="500" cy="500" r="5" fill="#f2d48f" opacity="0.7"/>
+          <circle cx="500" cy="500" r="11" fill="none" stroke="#f2d48f" stroke-opacity="0.3"/>
+        </svg>
+      </div>
+
+      <div class="orbital-horizon" aria-hidden="true">
+        <div class="horizon-arc"></div>
+        <div class="horizon-bloom"></div>
+      </div>
+
+      <div class="slide-fit">
+        <div class="container hero-content">
+          <p class="eyebrow hero-eyebrow reveal">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            A new year, a familiar favourite person
+            <span class="eyebrow-line" aria-hidden="true"></span>
+          </p>
+
+          <h1 class="hero-title reveal" id="hero-title" style="--delay: 80ms">
+            <span class="title-line">Happy New Year</span>
+            <span class="title-line"><em class="gold-shimmer">2027,</em> <span class="name-highlight">Piyush!</span></span>
+          </h1>
+
+          <p class="hero-subtitle reveal" style="--delay: 150ms">
+            For the late-night conversations, the laughter nobody else would understand,
+            and a friendship I’m genuinely grateful for. Here’s to everything waiting for you on the other side of midnight.
+          </p>
+
+          <!-- Live countdown to midnight, 1 Jan 2027 -->
+          <div class="countdown-block reveal" id="countdown-block" style="--delay: 220ms" aria-live="off">
+            <p class="countdown-label" id="countdown-label">Counting down to 2027</p>
+            <div class="countdown-grid" id="countdown-grid" role="timer" aria-label="Countdown to New Year 2027">
+              <div class="time-unit">
+                <span class="time-value" id="cd-days">--</span>
+                <span class="time-label">Days</span>
+              </div>
+              <span class="time-sep" aria-hidden="true">:</span>
+              <div class="time-unit">
+                <span class="time-value" id="cd-hours">--</span>
+                <span class="time-label">Hours</span>
+              </div>
+              <span class="time-sep" aria-hidden="true">:</span>
+              <div class="time-unit">
+                <span class="time-value" id="cd-mins">--</span>
+                <span class="time-label">Minutes</span>
+              </div>
+              <span class="time-sep" aria-hidden="true">:</span>
+              <div class="time-unit">
+                <span class="time-value" id="cd-secs">--</span>
+                <span class="time-label">Seconds</span>
+              </div>
+            </div>
+            <p class="countdown-arrived" id="countdown-arrived" hidden>2027 is officially here — make it golden.</p>
+          </div>
+
+          <div class="hero-actions reveal" style="--delay: 290ms">
+            <button type="button" class="btn btn-primary" data-go-slide="1">
+              Read your letter
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m0 0l-4.5-4.5M16 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 1 : FRIENDSHIP LETTER ================= -->
+    <section class="slide letter-section is-after" id="letter" aria-labelledby="letter-heading" aria-hidden="true" tabindex="-1">
+      <div class="slide-fit">
+        <div class="container letter-container">
+          <div class="section-heading reveal">
+            <p class="eyebrow"><span class="chapter-num">I</span> The friendship</p>
+            <h2 id="letter-heading">The best parts of my year <em>usually have you in them.</em></h2>
+          </div>
+
+          <div class="letter-layout">
+            <article class="letter-card spotlight-card reveal" aria-label="A letter to Piyush">
+              <div class="card-light" aria-hidden="true"></div>
+              <div class="letter-top">
+                <span class="letter-stamp">December 2026 · For Piyush</span>
+                <span class="letter-seal-mini" aria-hidden="true">P</span>
+              </div>
+
+              <p class="salutation">Dear Piyush,</p>
+
+              <div class="letter-body">
+                <p class="dropcap-p">Every year comes and goes with its own chaos, wins, and lessons. Even when life keeps us busy or we aren't talking every day, the moments that actually mattered—the hardest laughs and the times I felt genuinely understood—are almost always tied back to you.</p>
+
+                <p>Thank you for being the kind of friend I never have to rehearse words around. Someone I can talk nonsense with, argue about the smallest things and laugh five minutes later, and count on without ever having to ask twice. That kind of ease doesn’t happen with many people.</p>
+
+                <p>So before 2026 closes its doors, I just wanted to say it properly: I’m really glad you’re in my life, Piyush. Not out of habit, not just because we go way back — but because who you are makes my world better.</p>
+              </div>
+
+              <div class="letter-signoff">
+                <p class="signoff-main">Happy New Year, my friend.</p>
+                <p class="signoff-sub">— Always in your corner</p>
+              </div>
+            </article>
+
+            <aside class="notes-column" aria-label="Three things worth celebrating">
+              <p class="notes-intro reveal">Three small things I never take for granted:</p>
+
+              <div class="note-card spotlight-card reveal" style="--delay: 70ms">
+                <div class="card-light" aria-hidden="true"></div>
+                <span class="note-index">01</span>
+                <div>
+                  <h3>The unfiltered laughter</h3>
+                  <p>The kind where we can’t even finish the sentence. Nobody else gets the joke — and honestly, that’s half the fun.</p>
+                </div>
+              </div>
+
+              <div class="note-card spotlight-card reveal" style="--delay: 140ms">
+                <div class="card-light" aria-hidden="true"></div>
+                <span class="note-index">02</span>
+                <div>
+                  <h3>The honest conversations</h3>
+                  <p>The ones that go way past midnight, where nothing needs to be polished or pretended. Just real talk between friends.</p>
+                </div>
+              </div>
+
+              <div class="note-card spotlight-card reveal" style="--delay: 210ms">
+                <div class="card-light" aria-hidden="true"></div>
+                <span class="note-index">03</span>
+                <div>
+                  <h3>The easy company</h3>
+                  <p>No matter how busy or chaotic the year gets, it’s always good knowing we can pick right back up whenever we cross paths.</p>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <div class="slide-actions reveal" style="--delay: 280ms">
+            <button type="button" class="btn btn-continue" data-go-slide="2">
+              Continue
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m0 0l-4.5-4.5M16 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 2 : 2027 WISHES & FIREWORKS ================= -->
+    <section class="slide wishes-section is-after" id="wishes" aria-labelledby="wishes-heading" aria-hidden="true" tabindex="-1">
+      <div class="slide-fit">
+        <div class="container">
+          <div class="section-heading centered reveal">
+            <p class="eyebrow"><span class="chapter-num">II</span> The year ahead</p>
+            <h2 id="wishes-heading">What I’m wishing for you <em>in 2027</em></h2>
+            <p class="section-lead">If I could hand-pick what this next year brings you, it would start with these three.</p>
+          </div>
+
+          <div class="wishes-grid">
+            <article class="wish-card spotlight-card reveal" style="--delay: 0ms">
+              <div class="card-light" aria-hidden="true"></div>
+              <div class="wish-top">
+                <span class="wish-numeral">I</span>
+                <span class="wish-tag">Joy &amp; peace</span>
+              </div>
+              <h3 class="wish-word">Happiness</h3>
+              <p class="wish-copy">The deep, quiet kind — not just good moments, but real peace of mind. Fewer things weighing on your shoulders, more mornings you wake up genuinely looking forward to, good health, and reasons to laugh that find you out of nowhere.</p>
+              <div class="wish-foot" aria-hidden="true"><span></span>2027</div>
+            </article>
+
+            <article class="wish-card spotlight-card featured reveal" style="--delay: 90ms">
+              <div class="card-light" aria-hidden="true"></div>
+              <div class="wish-top">
+                <span class="wish-numeral">II</span>
+                <span class="wish-tag">Growth &amp; wins</span>
+              </div>
+              <h3 class="wish-word">Success</h3>
+              <p class="wish-copy">Every bit of effort you’ve quietly put in finally paying off. May 2027 open doors you’ve been knocking on — and a few you didn’t even know existed. Go after the big goals, Piyush. You’re more ready for them than you think.</p>
+              <div class="wish-foot" aria-hidden="true"><span></span>2027</div>
+            </article>
+
+            <article class="wish-card spotlight-card reveal" style="--delay: 180ms">
+              <div class="card-light" aria-hidden="true"></div>
+              <div class="wish-top">
+                <span class="wish-numeral">III</span>
+                <span class="wish-tag">Stories to tell</span>
+              </div>
+              <h3 class="wish-word">Unforgettable <em>memories</em></h3>
+              <p class="wish-copy">Plans that actually leave the group chat. New places, last-minute detours, and stories that start with “remember when…” and end with us laughing all over again. Here’s to a year we’ll be talking about for a long, long time.</p>
+              <div class="wish-foot" aria-hidden="true"><span></span>2027</div>
+            </article>
+          </div>
+
+          <!-- Interactive golden sky -->
+          <div class="sky-stage reveal" id="sky-stage">
+            <div class="sky-stars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <p class="sky-quote">“May 2027 be kind to you, bold for you,<br class="br-mobile"> and full of moments worth remembering.”</p>
+            <div class="sky-actions">
+              <button type="button" class="btn btn-gold" id="fireworks-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.7 5.5 4.5 9.3 10 10-5.5.7-9.3 4.5-10 10-.7-5.5-4.5-9.3-10-10 5.5-.7 9.3-4.5 10-10z" fill="currentColor"/></svg>
+                Light up the sky for Piyush
+              </button>
+              <p class="sky-hint">Or tap anywhere in this sky to send up a firework</p>
+            </div>
+          </div>
+
+          <div class="slide-actions reveal" style="--delay: 240ms">
+            <button type="button" class="btn btn-continue" data-go-slide="3">
+              Continue
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m0 0l-4.5-4.5M16 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 3 : SEALED ENVELOPE SURPRISE ================= -->
+    <section class="slide surprise-section is-after" id="surprise" aria-labelledby="surprise-heading" aria-hidden="true" tabindex="-1">
+      <div class="slide-fit">
+        <div class="container container-narrow surprise-container">
+          <div class="section-heading centered reveal">
+            <p class="eyebrow"><span class="chapter-num">P.S.</span> Before you go</p>
+            <h2 id="surprise-heading">There’s one more thing <em>I didn’t put in the letter.</em></h2>
+            <p class="section-lead">Sealed until you’re ready for it.</p>
+          </div>
+
+          <div class="envelope-stage reveal">
+            <div class="envelope-wrap">
+              <button type="button" class="envelope-button" id="surprise-trigger" aria-expanded="false" aria-controls="promise">
+                <span class="sr-only">Open your surprise friendship message</span>
+
+                <span class="envelope" aria-hidden="true">
+                  <!-- Envelope body base -->
+                  <span class="envelope-layer envelope-back">
+                    <svg viewBox="0 0 600 395" preserveAspectRatio="none">
+                      <defs>
+                        <linearGradient id="envBackGrad" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#141c33"/>
+                          <stop offset="100%" stop-color="#0b1020"/>
+                        </linearGradient>
+                      </defs>
+                      <rect x="1" y="1" width="598" height="393" rx="18" fill="url(#envBackGrad)" stroke="rgba(232,196,124,0.28)" stroke-width="1.5"/>
+                    </svg>
+                  </span>
+
+                  <!-- Letter peeking out when opened -->
+                  <span class="envelope-letter">
+                    <span class="peek-label">For Piyush</span>
+                    <span class="peek-rule"></span>
+                    <span class="peek-star">✦</span>
+                  </span>
+
+                  <!-- Flap (rotates open) -->
+                  <span class="envelope-layer envelope-flap" id="envelope-flap">
+                    <svg viewBox="0 0 600 220" preserveAspectRatio="none">
+                      <defs>
+                        <linearGradient id="envFlapGrad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#1c2745"/>
+                          <stop offset="100%" stop-color="#121a30"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M8 2 L592 2 L316 200 Q300 213 284 200 Z" fill="url(#envFlapGrad)" stroke="rgba(232,196,124,0.34)" stroke-width="1.5" stroke-linejoin="round"/>
+                      <path d="M22 10 L284 196" fill="none" stroke="rgba(232,196,124,0.08)" stroke-width="1"/>
+                      <path d="M578 10 L316 196" fill="none" stroke="rgba(232,196,124,0.08)" stroke-width="1"/>
+                    </svg>
+                  </span>
+
+                  <!-- Front pocket + side seams -->
+                  <span class="envelope-layer envelope-pocket">
+                    <svg viewBox="0 0 600 395" preserveAspectRatio="none">
+                      <defs>
+                        <linearGradient id="envPocketGrad" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#18223d"/>
+                          <stop offset="55%" stop-color="#11192e"/>
+                          <stop offset="100%" stop-color="#0d1426"/>
+                        </linearGradient>
+                      </defs>
+                      <line x1="4" y1="14" x2="258" y2="214" stroke="rgba(232,196,124,0.12)" stroke-width="1.2"/>
+                      <line x1="596" y1="14" x2="342" y2="214" stroke="rgba(232,196,124,0.12)" stroke-width="1.2"/>
+                      <path d="M2 393 L258 218 Q300 193 342 218 L598 393 Z" fill="url(#envPocketGrad)" stroke="rgba(232,196,124,0.32)" stroke-width="1.5" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+
+                  <!-- Golden wax seal -->
+                  <span class="wax-seal" id="wax-seal">
+                    <span class="wax-inner">P</span>
+                  </span>
+                </span>
+
+                <span class="envelope-cta" id="envelope-cta">
+                  <span class="envelope-cta-dot" aria-hidden="true"></span>
+                  <span id="envelope-cta-text">Open your surprise</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 4 : THE PROMISE & FRIENDSHIP PASS ================= -->
+    <section class="slide promise-section is-after" id="promise" aria-labelledby="surprise-reveal-title" aria-hidden="true" tabindex="-1">
+      <div class="slide-fit">
+        <div class="container container-narrow">
+          <article class="surprise-card spotlight-card reveal" id="surprise-card">
+            <div class="card-light" aria-hidden="true"></div>
+
+            <p class="eyebrow surprise-eyebrow">A promise that doesn’t expire</p>
+            <h3 id="surprise-reveal-title">No matter how 2027 goes —<br><em>you won’t go through it alone.</em></h3>
+
+            <div class="surprise-copy">
+              <p>Here’s the real surprise, and it doesn’t disappear when the fireworks fade: when you have something worth celebrating, call me first. When you start doubting yourself, I’ll be there to remind you exactly who you are.</p>
+              <p>Consider this pass officially renewed for 2027. Thanks for all the good times, the zero-filter conversations, and making every year a whole lot more fun—same friendship, brand new chapter.</p>
+            </div>
+
+            <!-- Golden friendship pass -->
+            <div class="friend-pass" aria-label="Friendship pass for Piyush, valid forever">
+              <div class="pass-main">
+                <div class="pass-header">
+                  <span class="pass-label">Friendship Pass · 2027 Edition</span>
+                  <span class="pass-star" aria-hidden="true">✦</span>
+                </div>
+                <p class="pass-title">Admit one Piyush, forever.</p>
+                <ul class="pass-perks">
+                  <li>Good Vibes Only</li>
+                  <li>Zero-judgement zone</li>
+                  <li>Real Talk Whenever</li>
+                </ul>
+                <div class="pass-meta">
+                  <span><strong>HOLDER</strong> Piyush</span>
+                  <span><strong>VALID</strong> Always &amp; beyond</span>
+                </div>
+              </div>
+              <div class="pass-stub" aria-hidden="true">
+                <span class="stub-year">2027</span>
+                <span class="stub-code">NO · EXPIRY</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="slide-progress" aria-hidden="true"><span id="slide-progress-bar"></span></div>
+  <p class="sr-only" id="slide-status" role="status" aria-live="polite"></p>
+
+</body>
+</html>
